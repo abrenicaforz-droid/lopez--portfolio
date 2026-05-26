@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Reamie Lopez | Executive Leadership & Strategic Vision</title>
+    <!-- Google Fonts + Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg-deep: #1D1A39;
+            --color-secondary-deep: #451952;
+            --color-accent-mid: #662549;
+            --color-primary-bright: #AE445A;
+            --color-warm-glow: #F39F5A;
+            --color-light-soft: #E8BCB9;
+            --color-glass-bg: rgba(29, 26, 57, 0.65);
+            --color-glass-border: rgba(174, 68, 90, 0.3);
+            --color-text-primary: #FFFFFF;
+            --color-text-secondary: rgba(255, 255, 255, 0.8);
+            --transition-smooth: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg-deep);
+            color: var(--color-text-primary);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--color-secondary-deep); }
+        ::-webkit-scrollbar-thumb { background: var(--color-primary-bright); border-radius: 10px; }
+
+        h1, h2, h3, .logo { font-weight: 600; letter-spacing: -0.02em; }
+        h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 30%, var(--color-light-soft) 80%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        @media (max-width: 768px) { h2 { font-size: 2.2rem; } }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .glass-card {
+            background: rgba(29, 26, 57, 0.55);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--color-glass-border);
+            border-radius: 28px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.3);
+        }
+        .glass-card:hover {
+            border-color: var(--color-primary-bright);
+            box-shadow: 0 25px 40px -14px rgba(174,68,90,0.3);
+            transform: translateY(-4px);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.3s;
+            background: transparent;
+            border: 1.5px solid var(--color-primary-bright);
+            color: white;
+            backdrop-filter: blur(4px);
+        }
+        .btn-primary {
+            background: linear-gradient(105deg, var(--color-primary-bright), var(--color-warm-glow));
+            border: none;
+            color: var(--color-bg-deep);
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(243,159,90,0.3);
+        }
+        .btn-primary:hover { box-shadow: 0 10px 25px -5px rgba(243,159,90,0.5); transform: scale(1.03); }
+        .btn-outline:hover { background: rgba(174,68,90,0.15); border-color: var(--color-warm-glow); transform: scale(1.02); }
+
+        section { padding: 100px 0; position: relative; }
+
+        #hero-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: auto;
+        }
+
+        .mouse-glow {
+            position: fixed;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(243,159,90,0.2) 0%, rgba(174,68,90,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            will-change: transform;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 1.5rem 2rem;
+            backdrop-filter: blur(12px);
+            background: rgba(29,26,57,0.6);
+            border-bottom: 1px solid rgba(174,68,90,0.3);
+            transition: all 0.3s;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: auto;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(130deg, #fff, var(--color-light-soft));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-decoration: none;
+        }
+        .nav-links a {
+            color: white;
+            margin-left: 2rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--color-warm-glow); }
+        @media (max-width: 780px) { .nav-links { display: none; } .container { padding: 0 1.5rem; } }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            padding-top: 90px;
+        }
+        .hero-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+        }
+        .hero-content { flex: 1.5; max-width: 700px; }
+        .hero-visual { flex: 1; display: flex; justify-content: center; }
+        .profile-picture {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(243,159,90,0.6);
+            box-shadow: 0 0 40px rgba(243,159,90,0.3), 0 20px 35px -10px black;
+            transition: transform 0.4s ease;
+        }
+        .profile-picture:hover { transform: scale(1.02); border-color: var(--color-warm-glow); }
+        .hero h1 {
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(125deg, #FFFFFF, var(--color-light-soft));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .hero-tagline {
+            font-size: 1.5rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--color-warm-glow);
+            padding-left: 1rem;
+        }
+        @media (max-width: 900px) {
+            .hero-wrapper { flex-direction: column; text-align: center; }
+            .hero-tagline { border-left: none; border-top: 2px solid var(--color-warm-glow); padding-top: 1rem; }
+            .profile-picture { width: 200px; height: 200px; }
+            .hero h1 { font-size: 3.4rem; }
+        }
+
+        /* Skills, Tools, Experience styles */
+        .skills-grid, .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+        }
+        .skill-tag, .tool-tag {
+            background: rgba(174,68,90,0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(243,159,90,0.4);
+            transition: 0.2s;
+        }
+        .skill-tag:hover, .tool-tag:hover {
+            background: rgba(243,159,90,0.3);
+            transform: translateY(-2px);
+            border-color: var(--color-warm-glow);
+        }
+        .exp-item {
+            margin-bottom: 2rem;
+            padding: 1.2rem;
+            background: rgba(69,25,82,0.25);
+            border-radius: 24px;
+            border-left: 3px solid var(--color-warm-glow);
+        }
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .stat-item {
+            flex: 1;
+            text-align: center;
+            background: rgba(69,25,82,0.4);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 1.8rem;
+        }
+        .stat-number { font-size: 2.8rem; font-weight: 800; color: var(--color-warm-glow); }
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .expert-card {
+            background: rgba(29,26,57,0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(174,68,90,0.3);
+        }
+        .expert-card i { font-size: 2.8rem; color: var(--color-warm-glow); margin-bottom: 1rem; }
+        .timeline { position: relative; margin: 3rem 0; }
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .timeline-year { font-weight: 800; font-size: 1.8rem; color: var(--color-warm-glow); min-width: 120px; }
+        .timeline-desc {
+            background: rgba(102,37,73,0.3);
+            padding: 1.2rem;
+            border-radius: 24px;
+            width: 100%;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .portfolio-card { padding: 1.8rem; border-radius: 28px; }
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        .contact-card {
+            background: rgba(29,26,57,0.6);
+            backdrop-filter: blur(12px);
+            padding: 1.5rem 2rem;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: 0.25s;
+            border: 1px solid rgba(174,68,90,0.4);
+            text-decoration: none;
+            color: white;
+        }
+        .contact-card i { font-size: 1.8rem; color: var(--color-warm-glow); }
+        .contact-card:hover { transform: translateY(-5px); border-color: var(--color-warm-glow); }
+        .contact-form { max-width: 600px; margin: 2rem auto 0; }
+        .form-group { margin-bottom: 1.5rem; }
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(174,68,90,0.4);
+            border-radius: 24px;
+            color: white;
+            font-family: inherit;
+        }
+        input:focus, textarea:focus { outline: none; border-color: var(--color-warm-glow); }
+        footer { text-align: center; padding: 2rem; border-top: 1px solid rgba(232,188,185,0.2); }
+        .page { animation: fadeInUp 0.6s ease-out; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="mouse-glow" id="mouseGlow"></div>
+<nav id="navbar">
+    <div class="nav-container">
+        <a href="#home" class="logo">REAMIE LOPEZ</a>
+        <div class="nav-links">
+            <a href="#home" class="nav-link" data-page="home">Home</a>
+            <a href="#about-page" class="nav-link" data-page="about">About</a>
+            <a href="#portfolio-page" class="nav-link" data-page="portfolio">Portfolio</a>
+            <a href="#philosophy-page" class="nav-link" data-page="philosophy">Philosophy</a>
+            <a href="#contact-page" class="nav-link" data-page="contact">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<canvas id="hero-canvas"></canvas>
+
+<main id="app-root">
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-wrapper">
+                    <div class="hero-content">
+                        <h1>Reamie Lopez</h1>
+                        <div class="hero-tagline">Businesswoman • Entrepreneur • Strategic Leader</div>
+                        <p style="font-size: 1.2rem; margin-bottom: 2rem;">Turning vision into results through leadership, innovation, and meaningful business impact.</p>
+                        <div class="cta-group">
+                            <a href="#portfolio-page" class="btn btn-primary nav-link" data-page="portfolio">View Portfolio</a>
+                            <a href="#contact-page" class="btn btn-outline nav-link" data-page="contact">Let's Connect</a>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <img src="lopez.jpg" alt="Reamie Lopez Profile" class="profile-picture" onerror="this.src='https://placehold.co/400x400/451952/E8BCB9?text=Reamie+Lopez'">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="container">
+                <h2>Core Expertise</h2>
+                <div class="expertise-grid">
+                    <div class="expert-card"><i class="fas fa-chart-line"></i><h3>Business Development</h3><p>Scaling revenue & market entry</p></div>
+                    <div class="expert-card"><i class="fas fa-brain"></i><h3>Strategic Planning</h3><p>Data-driven roadmaps</p></div>
+                    <div class="expert-card"><i class="fas fa-rocket"></i><h3>Brand Growth</h3><p>High-impact positioning</p></div>
+                    <div class="expert-card"><i class="fas fa-users"></i><h3>Leadership & Management</h3><p>Executive coaching</p></div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="container">
+                <h2>Impact & Milestones</h2>
+                <div class="stats-grid">
+                    <div class="stat-item"><div class="stat-number" data-count="48">0</div><p>Projects Completed</p></div>
+                    <div class="stat-item"><div class="stat-number" data-count="125">0</div><p>Businesses Assisted</p></div>
+                    <div class="stat-item"><div class="stat-number" data-count="14">0</div><p>Years Experience</p></div>
+                    <div class="stat-item"><div class="stat-number" data-count="32">0</div><p>Global Partnerships</p></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE (enhanced with Skills, Experience, Tools) -->
+    <div id="about-page" class="page" style="display: none;">
+        <section class="hero" style="min-height: 60vh;">
+            <div class="container">
+                <div class="hero-wrapper">
+                    <div class="hero-content">
+                        <h1>About Reamie</h1>
+                        <div class="hero-tagline">Visionary Leader • Entrepreneur • Change Architect</div>
+                        <p style="font-size: 1.1rem;">Building legacies through authentic leadership and strategic execution.</p>
+                    </div>
+                    <div class="hero-visual">
+                        <img src="lopez.jpg" alt="Reamie Lopez" class="profile-picture" style="width: 220px; height: 220px;">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="container">
+            <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem;">
+                <p style="font-size: 1.2rem; line-height: 1.5;">Reamie Lopez is a visionary entrepreneur and strategic leader with over a decade of experience transforming businesses through innovative frameworks. Her leadership journey bridges Fortune 500 consulting and high-growth ventures. Reamie's core philosophy: authentic leadership creates exponential impact. Recognized by Forbes and leading business publications, she has been at the forefront of digital transformation and human-centric leadership.</p>
+                <p style="margin-top: 1.5rem;">With an unwavering commitment to excellence, Reamie has built, scaled, and mentored organizations across three continents. Her approach combines analytical rigor with creative vision — making her a trusted advisor to CEOs and startup founders alike.</p>
+            </div>
+
+            <!-- SKILLS Section -->
+            <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem;">
+                <h3 style="font-size: 1.8rem; margin-bottom: 1rem;"><i class="fas fa-star-of-life" style="color: var(--color-warm-glow); margin-right: 0.8rem;"></i> Core Skills</h3>
+                <div class="skills-grid">
+                    <span class="skill-tag">Strategic Planning</span>
+                    <span class="skill-tag">Business Transformation</span>
+                    <span class="skill-tag">Growth Marketing</span>
+                    <span class="skill-tag">M&A Integration</span>
+                    <span class="skill-tag">Executive Leadership</span>
+                    <span class="skill-tag">Change Management</span>
+                    <span class="skill-tag">Financial Modeling</span>
+                    <span class="skill-tag">Brand Architecture</span>
+                    <span class="skill-tag">Negotiation & Influence</span>
+                    <span class="skill-tag">Team Development</span>
+                </div>
+            </div>
+
+            <!-- TOOLS & TECHNOLOGIES -->
+            <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem;">
+                <h3 style="font-size: 1.8rem; margin-bottom: 1rem;"><i class="fas fa-tools" style="color: var(--color-warm-glow); margin-right: 0.8rem;"></i> Tools & Technologies</h3>
+                <div class="tools-grid">
+                    <span class="tool-tag">Salesforce</span>
+                    <span class="tool-tag">HubSpot</span>
+                    <span class="tool-tag">Tableau</span>
+                    <span class="tool-tag">Power BI</span>
+                    <span class="tool-tag">Asana</span>
+                    <span class="tool-tag">Jira</span>
+                    <span class="tool-tag">Slack</span>
+                    <span class="tool-tag">ZoomInfo</span>
+                    <span class="tool-tag">Google Analytics 4</span>
+                    <span class="tool-tag">SEMrush</span>
+                    <span class="tool-tag">Figma</span>
+                    <span class="tool-tag">Monday.com</span>
+                </div>
+            </div>
+
+            <!-- PROFESSIONAL EXPERIENCE (enhanced) -->
+            <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem;">
+                <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;"><i class="fas fa-briefcase" style="color: var(--color-warm-glow); margin-right: 0.8rem;"></i> Professional Experience</h3>
+                <div class="exp-item"><strong>CEO & Founder, Lopez Holdings</strong> (2021–Present)<br>Leading a portfolio of ventures driving innovation, raising $12M+ in strategic funding, and mentoring next-gen entrepreneurs.</div>
+                <div class="exp-item"><strong>Strategic Director, Global Tech Group</strong> (2019–2021)<br>Directed cross-functional teams across APAC, increased revenue by 187% in 2 years, launched 4 new markets.</div>
+                <div class="exp-item"><strong>Management Consultant, McKinsey & Company</strong> (2016–2019)<br>Advised Fortune 500 C-suites on digital transformation, operational efficiency, and post-merger integration.</div>
+                <div class="exp-item"><strong>Early-Stage Investor & Board Advisor</strong> (2018–Present)<br>Advisor to 8+ high-growth startups, contributing to strategic pivots and scaling operations.</div>
+            </div>
+
+            <div class="timeline">
+                <h2>Career Journey</h2>
+                <div class="timeline-item"><div class="timeline-year">2016</div><div class="timeline-desc"><strong>Founder, First Venture</strong> – Launched digital agency, scaled to 6-figures in 18 months.</div></div>
+                <div class="timeline-item"><div class="timeline-year">2019</div><div class="timeline-desc"><strong>Strategic Director, Global Tech</strong> – Spearheaded market expansion across APAC & Europe.</div></div>
+                <div class="timeline-item"><div class="timeline-year">2021</div><div class="timeline-desc"><strong>CEO, Lopez Holdings</strong> – Consolidated multiple businesses into unified ecosystem.</div></div>
+                <div class="timeline-item"><div class="timeline-year">2024</div><div class="timeline-desc"><strong>Forbes Recognized Leader</strong> – Featured for innovation in sustainable leadership.</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PORTFOLIO PAGE -->
+    <div id="portfolio-page" class="page" style="display: none;">
+        <section class="hero" style="min-height: 50vh;">
+            <div class="container">
+                <h1 style="font-size: 4rem;">Signature Work</h1>
+                <p class="hero-tagline" style="border-left: none;">Impactful initiatives that redefine industries</p>
+            </div>
+        </section>
+        <div class="container">
+            <div class="portfolio-grid">
+                <div class="glass-card portfolio-card"><h3>⟡ OmniGrowth Framework</h3><p>Increased enterprise efficiency by 64% across 12 companies.</p><span style="color: var(--color-warm-glow);">Business Transformation</span></div>
+                <div class="glass-card portfolio-card"><h3>⟡ Brand Elevate</h3><p>Reinvented 5+ DTC brands, boosting revenue 3x within 9 months.</p><span style="color: var(--color-warm-glow);">Brand Development</span></div>
+                <div class="glass-card portfolio-card"><h3>⟡ Women In Leadership Initiative</h3><p>Mentored 200+ executives globally, 40% gained C-suite roles.</p><span style="color: var(--color-warm-glow);">Leadership Initiative</span></div>
+                <div class="glass-card portfolio-card"><h3>⟡ Strategic M&A Alliance</h3><p>Orchestrated cross-border partnership, +$15M enterprise value.</p><span style="color: var(--color-warm-glow);">Strategic Partnership</span></div>
+                <div class="glass-card portfolio-card"><h3>⟡ Future-proof Consulting</h3><p>Designed digital transformation roadmaps for Fortune 500 clients.</p><span style="color: var(--color-warm-glow);">Consulting Excellence</span></div>
+                <div class="glass-card portfolio-card"><h3>⟡ Growth Campaign</h3><p>Generated $8M in new revenue streams through market expansion.</p><span style="color: var(--color-warm-glow);">Growth Strategy</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHILOSOPHY PAGE -->
+    <div id="philosophy-page" class="page" style="display: none;">
+        <section class="hero" style="min-height: 50vh;">
+            <div class="container">
+                <h1 style="font-size: 4rem;">Personal Philosophy</h1>
+                <div class="hero-tagline" style="border-left: none;">“Leadership begins with vision and succeeds through action.”</div>
+            </div>
+        </section>
+        <div class="container">
+            <div class="glass-card" style="text-align: center; padding: 3rem; margin-bottom: 2rem;">
+                <i class="fas fa-quote-left" style="font-size: 3rem; color: var(--color-warm-glow); opacity: 0.6; margin-bottom: 1rem; display: inline-block;"></i>
+                <p style="font-size: 1.6rem; font-weight: 500; margin: 1rem 0;">Building bridges between ideas and tangible outcomes — that's the art of executive presence.</p>
+                <div style="height: 2px; width: 80px; background: var(--color-warm-glow); margin: 2rem auto;"></div>
+                <p style="font-size: 1.1rem;">Reamie believes that true leadership is rooted in empathy, decisive action, and a relentless pursuit of innovation. Every venture, every partnership, and every strategy is built on trust and long-term value creation.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact-page" class="page" style="display: none;">
+        <section class="hero" style="min-height: 60vh;">
+            <div class="container">
+                <h1 style="font-size: 4rem;">Let's Connect</h1>
+                <p class="hero-tagline" style="border-left: none;">Collaborate, innovate, and shape the future together.</p>
+            </div>
+        </section>
+        <div class="container">
+            <div class="contact-links">
+                <a href="#" class="contact-card"><i class="fas fa-envelope"></i> reamie@lopez.com</a>
+                <a href="#" class="contact-card"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="#" class="contact-card"><i class="fab fa-facebook"></i> Facebook</a>
+                <a href="#" class="contact-card"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="#" class="contact-card"><i class="fas fa-briefcase"></i> Business Inquiries</a>
+            </div>
+            <div class="glass-card" style="padding: 2rem; max-width: 700px; margin: 2rem auto;">
+                <h3 style="margin-bottom: 1.5rem;">Send a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group"><input type="text" placeholder="Your Name" required></div>
+                    <div class="form-group"><input type="email" placeholder="Email Address" required></div>
+                    <div class="form-group"><textarea rows="4" placeholder="Tell me about your vision..."></textarea></div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <footer><p>© 2026 Reamie Lopez — Executive Leadership. Vision Into Results.</p></footer>
+</main>
+
+<script type="module">
+    import * as THREE from 'three';
+    const canvas = document.getElementById('hero-canvas');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x1D1A39);
+    scene.fog = new THREE.FogExp2(0x1D1A39, 0.008);
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(0, 2, 12);
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    
+    const particlesGeometry = new THREE.BufferGeometry();
+    const particlesCount = 1600;
+    const posArray = new Float32Array(particlesCount * 3);
+    for(let i = 0; i < particlesCount; i++) {
+        posArray[i*3] = (Math.random() - 0.5) * 30;
+        posArray[i*3+1] = (Math.random() - 0.5) * 18;
+        posArray[i*3+2] = (Math.random() - 0.5) * 18 - 6;
+    }
+    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+    const particlesMaterial = new THREE.PointsMaterial({ size: 0.1, color: 0xF39F5A, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending });
+    const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+    scene.add(particlesMesh);
+    
+    const linesGroup = [];
+    const lineColors = [0xAE445A, 0xF39F5A, 0xE8BCB9];
+    for (let i = 0; i < 220; i++) {
+        const geometry = new THREE.BufferGeometry();
+        const vertices = new Float32Array(6);
+        vertices[0] = (Math.random() - 0.5) * 22; vertices[1] = (Math.random() - 0.5) * 14; vertices[2] = (Math.random() - 0.5) * 12 - 5;
+        vertices[3] = (Math.random() - 0.5) * 22; vertices[4] = (Math.random() - 0.5) * 14; vertices[5] = (Math.random() - 0.5) * 12 - 5;
+        geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+        const material = new THREE.LineBasicMaterial({ color: lineColors[Math.floor(Math.random()*lineColors.length)], transparent: true, opacity: 0.22 });
+        const line = new THREE.Line(geometry, material);
+        scene.add(line);
+        linesGroup.push(line);
+    }
+    const orbGeometry = new THREE.SphereGeometry(0.09, 8, 8);
+    const orbMaterial = new THREE.MeshStandardMaterial({ color: 0xF39F5A, emissive: 0x662549, emissiveIntensity: 0.45 });
+    const orbs = [];
+    for(let i = 0; i < 100; i++) {
+        const orb = new THREE.Mesh(orbGeometry, orbMaterial);
+        orb.userData = { speedX: (Math.random() - 0.5)*0.0018, speedY: (Math.random() - 0.5)*0.0018 };
+        orb.position.set((Math.random() - 0.5)*16, (Math.random() - 0.5)*10, (Math.random() - 0.5)*12);
+        scene.add(orb);
+        orbs.push(orb);
+    }
+    const ambientLight = new THREE.AmbientLight(0x451952);
+    scene.add(ambientLight);
+    const pointLight = new THREE.PointLight(0xAE445A, 0.55);
+    pointLight.position.set(2,3,5);
+    scene.add(pointLight);
+    
+    let mouseX = 0, mouseY = 0;
+    document.addEventListener('mousemove', (event) => {
+        mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+        mouseY = (event.clientY / window.innerHeight) * 2 - 1;
+        linesGroup.forEach((line, idx) => { if (idx % 18 === 0) { const positions = line.geometry.attributes.position.array; positions[0] += (mouseX * 0.008); positions[3] += (mouseY * 0.008); line.geometry.attributes.position.needsUpdate = true; } });
+    });
+    let time = 0;
+    function animateBackground() {
+        requestAnimationFrame(animateBackground);
+        time += 0.004;
+        particlesMesh.rotation.y = Math.sin(time * 0.08) * 0.08;
+        particlesMesh.rotation.x = Math.sin(time * 0.05) * 0.04;
+        orbs.forEach(orb => { orb.position.x += orb.userData.speedX; orb.position.y += orb.userData.speedY; if(Math.abs(orb.position.x) > 12) orb.userData.speedX *= -1; if(Math.abs(orb.position.y) > 9) orb.userData.speedY *= -1; });
+        camera.position.x += (mouseX * 0.025 - camera.position.x) * 0.04;
+        camera.position.y += (-mouseY * 0.02 - camera.position.y) * 0.04;
+        camera.lookAt(0,0,-2);
+        renderer.render(scene, camera);
+    }
+    animateBackground();
+    window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+</script>
+
+<script>
+    gsap.registerPlugin(ScrollTrigger);
+    const pages = { home: document.getElementById('home-page'), about: document.getElementById('about-page'), portfolio: document.getElementById('portfolio-page'), philosophy: document.getElementById('philosophy-page'), contact: document.getElementById('contact-page') };
+    function showPage(pageId) {
+        Object.values(pages).forEach(p => { if(p) p.style.display = 'none'; });
+        if(pages[pageId]) pages[pageId].style.display = 'block';
+        document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+        document.querySelectorAll(`.nav-link[data-page="${pageId}"]`).forEach(link => link.classList.add('active'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if(pageId === 'home') setTimeout(() => { document.querySelectorAll('#home-page .stat-number').forEach(c => { if(c.getAttribute('data-count')) animateCounter(c); }); }, 100);
+        if(pageId === 'about') gsap.utils.toArray('#about-page .timeline-item').forEach(item => { gsap.fromTo(item, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, scrollTrigger: { trigger: item, start: "top 85%" } }); });
+    }
+    document.querySelectorAll('.nav-link').forEach(link => { link.addEventListener('click', (e) => { e.preventDefault(); const page = link.getAttribute('data-page'); if(page) showPage(page); }); });
+    const animateCounter = (el) => { const target = parseInt(el.getAttribute('data-count')); let current = 0; const increment = target / 55; const update = () => { current += increment; if(current < target) { el.innerText = Math.floor(current); requestAnimationFrame(update); } else { el.innerText = target; } }; update(); };
+    const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if(entry.isIntersecting && entry.target.getAttribute('data-count')) { animateCounter(entry.target); observer.unobserve(entry.target); } }); }, { threshold: 0.5 });
+    document.querySelectorAll('.stat-number').forEach(c => observer.observe(c));
+    const glow = document.getElementById('mouseGlow');
+    document.addEventListener('mousemove', (e) => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
+    document.querySelectorAll('.btn').forEach(btn => { btn.addEventListener('mousemove', (e) => { const rect = btn.getBoundingClientRect(); const x = e.clientX - rect.left - rect.width/2; const y = e.clientY - rect.top - rect.height/2; btn.style.transform = `translate(${x*0.08}px, ${y*0.08}px)`; }); btn.addEventListener('mouseleave', () => btn.style.transform = 'translate(0,0)'); });
+    document.getElementById('contactForm')?.addEventListener('submit', (e) => { e.preventDefault(); alert("Thank you — Reamie's team will be in touch shortly."); });
+    showPage('home');
+</script>
+</body>
+</html>
